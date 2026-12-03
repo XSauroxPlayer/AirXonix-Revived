@@ -2,6 +2,8 @@
 
 *[Read in English](README.md)*
 
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xsauroxplayer)
+
 ![Un livello a 3440x1440, 21:9](docs/screenshot.png)
 
 **AirXonix** (AxySoft, 2000-2001), Xonix in 3D: guida un elicottero sul campo e chiudi aree libere dalle sfere.
@@ -94,3 +96,7 @@ Variabili d'ambiente lette da `ddraw.dll`:
 
 Il codice di questo repository è sotto [licenza MIT](LICENSE). AirXonix e i suoi dati appartengono ai rispettivi
 titolari dei diritti.
+
+## Supporto
+
+Questo progetto è gratuito. Se ti è utile, puoi [offrirmi un caffè su Ko-fi](https://ko-fi.com/xsauroxplayer).

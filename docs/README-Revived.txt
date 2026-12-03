@@ -1,5 +1,6 @@
 AIRXONIX - REVIVED
 https://github.com/XSauroxPlayer/AirXonix-Revived
+Support / Supporto: https://ko-fi.com/xsauroxplayer
 
 AirXonix (AxySoft), Italian edition (Microforum), version 1.35g, for Windows 10 and 11.
 No installation, no CD: run AirXonix.exe, then GIOCA.
