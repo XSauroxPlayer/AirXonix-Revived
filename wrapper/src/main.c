@@ -142,6 +142,8 @@ static void init(void)
     IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)((BYTE *)exe + ((IMAGE_DOS_HEADER *)exe)->e_lfanew);
     log_line("AirXonix Revived: game %s, exe time stamp %08lx", g_game, nt->FileHeader.TimeDateStamp);
 
+    background_init();
+    background_hook(exe);   /* before game.c's hooks of the same functions, which then call these */
     game_init(exe);
 }
 

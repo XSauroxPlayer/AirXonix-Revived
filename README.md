@@ -74,17 +74,21 @@ owner's settings), then writes `dist\AirXonix\` and `dist\AirXonix-Revived.zip`.
 
 ## Testing
 
-`tools\run_test.ps1` starts the game, sends keys at given seconds, saves screenshots, closes it and prints what
-happened. Don't use the computer during a run: the input is real. From the start window into a level:
+`tools\run_test.ps1` starts the game, sends keys at given seconds, saves the renderer's frames, closes it and prints
+what happened. By default a run stays in the background, so the computer remains usable: the game's window is never activated and
+stays behind the others, the game is silent and does not move the pointer, dialog boxes are accepted, and keys go
+to the window as messages. `-Foreground` runs the game as a player gets it, with real input (don't use the computer
+meanwhile); screenshots (`-Shots`) and mouse clicks need it. From the start into a level:
 
 ```
-powershell -File tools/run_test.ps1 -Seconds 40 -Shots 5 -Keys "4:ENTER 13:ENTER 16:ENTER 19:ENTER 22:ENTER"
+powershell -File tools/run_test.ps1 -Seconds 35 -Frames 4 -Keys "6:ENTER 11:ENTER 16:ENTER"
 ```
 
 Environment variables read by `ddraw.dll`:
 
 | Variable | Effect |
 | --- | --- |
+| `AXR_TEST_BACKGROUND=1` | the background test mode above (`wrapper\src\background.c`) |
 | `AXR_LOG_LEVEL=n` | log level, overrides `[port] log` (2 also logs frames a second) |
 | `AXR_FRAMES=s`, `AXR_FRAMES_DIR=folder` | save the picture the game shows every s seconds |
 | `AXR_TRACE_AT=ms` | log every draw of the frame at that time: screen box, blending, the game's return addresses |

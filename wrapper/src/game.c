@@ -58,6 +58,7 @@ static HWND WINAPI my_CreateWindowExA(DWORD ex, LPCSTR cls, LPCSTR name, DWORD s
                                       HWND parent, HMENU menu, HINSTANCE inst, LPVOID param)
 {
     BOOL main = !parent && !g_hwnd && HIWORD(cls) && !lstrcmpA(cls, "AirXonix");
+    if (main) background_new_window(&ex);
     if (main && g_windowed) {
         ex &= ~WS_EX_TOPMOST;
         style = WS_OVERLAPPEDWINDOW & ~(WS_MAXIMIZEBOX | WS_THICKFRAME);
@@ -68,6 +69,7 @@ static HWND WINAPI my_CreateWindowExA(DWORD ex, LPCSTR cls, LPCSTR name, DWORD s
         g_hwnd = hwnd;
         g_game_proc = (WNDPROC)SetWindowLongPtrA(hwnd, GWLP_WNDPROC, (LONG_PTR)window_proc);
         log_line("game window %p: style %08lx ex %08lx %dx%d", hwnd, style, ex, w, h);
+        background_window(hwnd);
     }
     return hwnd;
 }
@@ -91,9 +93,9 @@ BOOL game_place_window(HWND hwnd, DWORD w, DWORD h)
         DWORD style = GetWindowLongA(hwnd, GWL_STYLE), ex = GetWindowLongA(hwnd, GWL_EXSTYLE);
         int x, y, ww, wh;
         window_rect(w, h, &x, &y, &ww, &wh, style, ex);
-        SetWindowPos(hwnd, NULL, x, y, ww, wh, SWP_NOZORDER);
+        SetWindowPos(hwnd, NULL, x, y, ww, wh, SWP_NOZORDER | (g_background ? SWP_NOACTIVATE : 0));
     }
-    SetForegroundWindow(hwnd);
+    if (!g_background) SetForegroundWindow(hwnd);
     return FALSE;
 }
 
@@ -424,7 +426,7 @@ void game_init(HMODULE exe)
 {
     char mode[32];
     GetPrivateProfileStringA("display", "mode", "fullscreen", mode, sizeof mode, g_ini);
-    g_windowed = !lstrcmpiA(mode, "window");
+    g_windowed = !lstrcmpiA(mode, "window") || g_background;
     g_wide = ini_int("display", "widescreen", 1) != 0;
     log_line("display: %s%s", g_windowed ? "window" : "full screen", g_wide ? ", widescreen" : "");
 

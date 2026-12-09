@@ -77,17 +77,21 @@ del proprietario precedente), poi scrive `dist\AirXonix\` e `dist\AirXonix-Reviv
 
 ## Prove
 
-`tools\run_test.ps1` avvia il gioco, invia tasti ai secondi indicati, salva screenshot, lo chiude e stampa cosa è
-successo. Non usare il computer durante una prova: l'input è reale. Dalla finestra iniziale fino a un livello:
+`tools\run_test.ps1` avvia il gioco, invia tasti ai secondi indicati, salva i fotogrammi del renderer, lo chiude e
+stampa cosa è successo. Di norma la prova resta in background e il computer si può usare: la finestra del gioco non viene mai attivata e
+resta dietro alle altre, il gioco è muto e non sposta il puntatore, le finestre di dialogo vengono accettate e i
+tasti arrivano alla finestra come messaggi. `-Foreground` avvia il gioco come lo vede un giocatore, con input reale
+(non usare il computer nel frattempo); servono così gli screenshot (`-Shots`) e i clic del mouse. Dall'avvio fino a un livello:
 
 ```
-powershell -File tools/run_test.ps1 -Seconds 40 -Shots 5 -Keys "4:ENTER 13:ENTER 16:ENTER 19:ENTER 22:ENTER"
+powershell -File tools/run_test.ps1 -Seconds 35 -Frames 4 -Keys "6:ENTER 11:ENTER 16:ENTER"
 ```
 
 Variabili d'ambiente lette da `ddraw.dll`:
 
 | Variabile | Effetto |
 | --- | --- |
+| `AXR_TEST_BACKGROUND=1` | la modalità di prova in background descritta sopra (`wrapper\src\background.c`) |
 | `AXR_LOG_LEVEL=n` | livello del log, sostituisce `[port] log` (2 registra anche i fotogrammi al secondo) |
 | `AXR_FRAMES=s`, `AXR_FRAMES_DIR=cartella` | salva l'immagine mostrata dal gioco ogni s secondi |
 | `AXR_TRACE_AT=ms` | registra ogni disegno del fotogramma a quel tempo: riquadro sullo schermo, blending, indirizzi di ritorno del gioco |
